@@ -57,4 +57,8 @@ Its corresponding bytecode is:
 
 [[/images/cil_bytecode.PNG]]
 
-A portion of the type environment JSON produced by the pipeline is illustrated here: [[/images/tenv_example.PNG]]. As discussed previously, the type environment includes information about TestClass, such as its fields; Tptr is used to refer to a pointer to a type, while Tstruct is used to refer to a structured value type.
+A portion of the type environment JSON produced by the pipeline is illustrated here: 
+
+[[/images/tenv_example.PNG]]
+
+As discussed previously, the type environment includes information about TestClass, such as its fields; Tptr is used to refer to a pointer to a type, while Tstruct is used to refer to a structured value type.

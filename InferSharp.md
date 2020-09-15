@@ -2,10 +2,12 @@
 With this , dubbed ‘InferSharp,’ we bring the scalable, automated, and
 interprocedural memory safety analytics of Infer to the .NET platform.
 
-There are two key intellectual components of this work:
+There are two key intellectual components of this work, highlighted in green in the diagram below.
 * Support for scalable, interprocedural memory safety analytics of .NET code
 * Language-independent interface for representing the SIL (Smallfoot Intermediate Language), the representation of code Infer uses to produce its
 analysis.
+
+[[/images/infer-diagram.PNG]]
 
 ## Background
 

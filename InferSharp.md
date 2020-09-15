@@ -1,4 +1,4 @@
-# Overview
+![](https://imgur.com/DRFQ35p)# Overview
 With this , dubbed ‘InferSharp,’ we bring the scalable, automated, and
 interprocedural memory safety analytics of Infer to the .NET platform.
 

@@ -46,3 +46,9 @@ We now discuss the implementation of the pipeline in greater detail. .NET binari
 This information is retrieved for all types which appear in the software project, as well as for all the classes from which those types inherit. Each type is stored as an entry in a JSON file, which we call the type environment and one of the two key components of the translation pipeline.
 
 The second component is the control flow graph. For each procedure within the software project, the pipeline produces a procedure description, which is comprised of method information (full name, parameters, return type, and local variables) as a well as a list of the nodes (which contain successor/predecessor edge information) composing the procedure. These nodes are produced by the translation pipeline. It iterates over each instruction and parses it into its corresponding SIL instruction(s). These translated instructions are added to a CFG node, which in turn is added to the CFG node list. The resulting procedure description comprised of a list of node IDs as well as procedure metadata is then stored as an entry in the CFG JSON. 
+
+## Example Translation
+
+In this section we present an example of how the translation pipeline operates. In this example, we consider the source code depicted below:
+
+![An instance method of class TestClass which initializes an instance field, also of type TestClass, to null if the input parameter is true, and false otherwise.](https://1drv.ms/u/s!AjrY9RXOxD9qgYgDYQFRfnY55Ge6-A)

@@ -7,7 +7,7 @@ There are two key intellectual components of this work, highlighted in green in 
 * Language-independent interface for representing the SIL (Smallfoot Intermediate Language), the representation of code Infer uses to produce its
 analysis.
 
-[[/images/infer-diagram.PNG]]
+[[/images/infer-diagram.png]]
 
 ## Background
 

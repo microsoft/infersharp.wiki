@@ -14,3 +14,19 @@ Much of the work in the realm of automated bug detection for C# today is largely
 ## Language-agnostic representation of SIL
 
 The core problem of enabling Infer to analyze .NET source code is that of translating it to the SIL, the language which Infer analyzes. In the C-language translation pipeline, the abstract syntax tree (AST) is exported to a JSON format, from which type definitions are extracted via the [atdgen library](https://atd.readthedocs.io/en/latest/) and translated to OCaml. In the Java pipeline, an OCaml library known as Javalib is used to extract Java bytecode type definitions and then translated within OCaml. The drawback of this approach is that this methodology introduces language-specific library dependencies which can potentially be complex to surmount; due to the fact that OCaml is a relatively non-mainstream language, it is unlikely to find cross-language parsing libraries even for popular languages such as C# (or any other .NET language), Python or JavaScript. Moreover, atdgen and other functionally-similar libraries lack support for .NET, which prevents us from leveraging any of the prior approaches used in the Java/C-language pipelines for surmounting the OCaml language barrier. Instead, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. This representation is comprised of a type environment and a control-flow graph, which are further explained below.
+
+## Type environment
+
+The type environment contains information about all non-primitive data types across the source code, as well as interfaces and abstract classes. This information includes:
+
+    * Instance Fields: Field variables belonging to a type instance.
+    * Static Fields: Field variables belonging to the type.
+    * Methods: Executable functions or procedures.
+    * Superclasses: Classes from which the type derives.
+
+## Control Flow Graph
+
+The control flow graph is is formed from three conceptual components:
+     * Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.
+     * Nodes/Edges: The nodes of a procedure contain the SIL instructions which comprise it; the edges connecting these nodes denote execution flow of the program.
+     * Priority Set: The order in which the procedures should be analyzed. If left empty, the analysis backend will decide on the order.

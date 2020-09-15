@@ -19,14 +19,14 @@ The core problem of enabling Infer to analyze .NET source code is that of transl
 
 The type environment contains information about all non-primitive data types across the source code, as well as interfaces and abstract classes. This information includes:
 
-    * Instance Fields: Field variables belonging to a type instance.
-    * Static Fields: Field variables belonging to the type.
-    * Methods: Executable functions or procedures.
-    * Superclasses: Classes from which the type derives.
+* Instance Fields: Field variables belonging to a type instance.
+* Static Fields: Field variables belonging to the type.
+* Methods: Executable functions or procedures.
+* Superclasses: Classes from which the type derives.
 
 ## Control Flow Graph
 
 The control flow graph is is formed from three conceptual components:
-     * Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.
-     * Nodes/Edges: The nodes of a procedure contain the SIL instructions which comprise it; the edges connecting these nodes denote execution flow of the program.
-     * Priority Set: The order in which the procedures should be analyzed. If left empty, the analysis backend will decide on the order.
+* Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.
+* Nodes/Edges: The nodes of a procedure contain the SIL instructions which comprise it; the edges connecting these nodes denote execution flow of the program.
+* Priority Set: The order in which the procedures should be analyzed. If left empty, the analysis backend will decide on the order.

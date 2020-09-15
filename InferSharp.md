@@ -51,4 +51,4 @@ The second component is the control flow graph. For each procedure within the so
 
 In this section we present an example of how the translation pipeline operates. In this example, we consider the source code depicted below:
 
-![An instance method of class TestClass which initializes an instance field, also of type TestClass, to null if the input parameter is true, and false otherwise.](https://imgur.com/DRFQ35p) ![](https://imgur.com/DRFQ35p)
+![](https://imgur.com/DRFQ35p)

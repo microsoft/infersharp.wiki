@@ -1,5 +1,5 @@
 # Overview
-InferSharp brings the scalable, automated, and interprocedural memory safety analytics of Infer to the .NET platform. There are two key intellectual components of this work, highlighted in green in the diagram below.
+InferSharp brings the scalable, automated, and interprocedural memory safety analytics of [Infer](https://fbinfer.com/) to the .NET platform. There are two key intellectual components of this work, highlighted in green in the diagram below.
 * Support for scalable, interprocedural memory safety analytics of .NET code
 * Language-independent interface for representing the SIL (Smallfoot Intermediate Language), the representation of code Infer uses to produce its
 analysis.

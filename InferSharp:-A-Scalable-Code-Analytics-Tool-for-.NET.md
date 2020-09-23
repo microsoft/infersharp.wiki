@@ -25,7 +25,7 @@ The type environment contains information about all non-primitive data types acr
 
 ## Control Flow Graph
 
-The control flow graph is is formed from three conceptual components:
+The control flow graph is formed from three conceptual components:
 * Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.
 * Nodes/Edges: The nodes of a procedure contain the SIL instructions which comprise it; the edges connecting these nodes denote execution flow of the program.
 * Priority Set: The order in which the procedures should be analyzed. If left empty, the analysis backend will decide on the order.

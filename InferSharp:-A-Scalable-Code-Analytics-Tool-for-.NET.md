@@ -50,14 +50,14 @@ The second component is the control flow graph. For each procedure within the so
 
 In this section we present an example of how the translation pipeline operates. In this example, we consider the source code depicted below:
 
-```
+```csharp
 public void InitializeInstanceObjectField(bool initializeToNull) 
     => InstanceObjectField = initializeToNull ? null : new TestClass();
 ```
 
 Its corresponding bytecode is:
 
-```
+```csharp
   .method public hidebysig instance void 
           InitializeInstanceObjectField(bool initializeToNull) cil managed
   {
@@ -153,7 +153,7 @@ The translation of the bytecode into the CFG operates as follows:
 
 The CFG is then analyzed via Infer to produce a bug report. For example, in the following piece of code referencing the method above:
 
-```
+```csharp
 public void TestMethod()
 {
     TestClass Tc;

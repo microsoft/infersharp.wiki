@@ -1,11 +1,10 @@
 # Overview
-With this , dubbed ‘InferSharp,’ we bring the scalable, automated, and
-interprocedural memory safety analytics of Infer to the .NET platform.
-
-There are two key intellectual components of this work:
+InferSharp brings the scalable, automated, and interprocedural memory safety analytics of [Infer](https://fbinfer.com/) to the .NET platform. There are two key intellectual components of this work, highlighted in green in the diagram below.
 * Support for scalable, interprocedural memory safety analytics of .NET code
 * Language-independent interface for representing the SIL (Smallfoot Intermediate Language), the representation of code Infer uses to produce its
 analysis.
+
+[[/images/infer-diagram.png]]
 
 ## Background
 
@@ -45,12 +44,30 @@ We now discuss the implementation of the pipeline in greater detail. .NET binari
 
 This information is retrieved for all types which appear in the software project, as well as for all the classes from which those types inherit. Each type is stored as an entry in a JSON file, which we call the type environment and one of the two key components of the translation pipeline.
 
-The second component is the control flow graph. For each procedure within the software project, the pipeline produces a procedure description, which is comprised of method information (full name, parameters, return type, and local variables) as a well as a list of the nodes (which contain successor/predecessor edge information) composing the procedure. These nodes are produced by the translation pipeline. It iterates over each instruction and parses it into its corresponding SIL instruction(s). These translated instructions are added to a CFG node, which in turn is added to the CFG node list. The resulting procedure description comprised of a list of node IDs as well as procedure metadata is then stored as an entry in the CFG JSON. 
+The second component is the control flow graph. For each procedure within the software project, the pipeline produces a procedure description, which is comprised of method information (full name, parameters, return type, and local variables) as a well as a list of the nodes (which contain successor/predecessor edge information) composing the procedure. These nodes are produced by the translation pipeline. It iterates over each instruction and parses it into its corresponding SIL instruction(s). These translated instructions are added to a Control-Flow-Grpah (CFG) node, which in turn is added to the CFG node list. The resulting procedure description comprised of a list of node IDs as well as procedure metadata is then stored as an entry in the CFG JSON. 
 
 ## Example Translation
 
 In this section we present an example of how the translation pipeline operates. In this example, we consider the source code depicted below:
 
-![here](https://imgur.com/DRFQ35p)
+[[/images/source_code.PNG]]
 
-[here](https://imgur.com/DRFQ35p)
+Its corresponding bytecode is:
+
+[[/images/cil_bytecode.PNG]]
+
+A portion of the type environment JSON produced by the pipeline is illustrated here: 
+
+[[/images/tenv_example.PNG]]
+
+As discussed previously, the type environment includes information about TestClass, such as its fields; Tptr is used to refer to a pointer to a type, while Tstruct is used to refer to a structured value type.
+
+The translation of the bytecode into the CFG operates as follows:
+
+* The CFG always contains a start node which acts as the source node, and an exit node which acts as the sink node.
+* nop is not translated to anything.
+* ldarg.0 refers to pushing the first argument (in this case, 'this`, as InitializeInstanceObjectField is an instance method) onto the program stack, and is translated to the translated SIL Load instruction n\$0=*this:Cilsil.Test.Assets.TestClass*, which indicates the VarExpression n\$0 refers to the value of "this", which is of type Cilsil.Test.Assets.TestClass*.
+* ldarg.1 refers to pushing the second argument, the boolean initializeToNull, onto the program stack, and is translated to the SIL Load instruction n\$1=*initializeToNull:bool, which indicates that the VarExpression n\$1 refers to the value of initializeToNull, which is of type bool.
+* brtrue.s IL\_000c pops the item at the top of the program stack (which is the value of initializeToNull in this particular case), and if it evaluates to true, control transfers to instruction IL\_000c. This translates to the SIL Prune instruction, which branches on the value of n\$1. If it is true, then the ldnull instruction causes null to be pushed onto the program stack; if it is false, then an instantiated TestClass object is pushed onto the program stack.
+* stfld translates to the pop of the field owner (in this case, n\$0) as well as the value to be stored (in this case, either null or an instantiated object) off of the program stack. In the SIL, this becomes a Store SIL instruction of null or the instantiated object into n\$0.InstanceObjectField.
+* ret refers to removing the value off the top of the stack (in this case, there is none -- the method has a void return type) and returning it. 

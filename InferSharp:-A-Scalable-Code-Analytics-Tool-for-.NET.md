@@ -72,7 +72,7 @@ The translation of the bytecode into the CFG operates as follows:
 * stfld translates to the pop of the field owner (in this case, n\$0) as well as the value to be stored (in this case, either null or an instantiated object) off of the program stack. In the SIL, this becomes a Store SIL instruction of null or the instantiated object into n\$0.InstanceObjectField.
 * ret refers to removing the value off the top of the stack (in this case, there is none -- the method has a void return type) and returning it. 
 
-The CFG is then analyzed via Infer to produce a bug report. For example, in the following piece of code:
+The CFG is then analyzed via Infer to produce a bug report. For example, in the following piece of code referencing the method above:
 
 ```
 public void TestMethod()
@@ -83,3 +83,12 @@ public void TestMethod()
     _ = Tc.InstanceObjectField.GetHashCode();
 }
 ``` 
+Infer interprocedurally detects that Tc's field will be null, a dereference of which constitutes an error.
+
+```
+Assets/TestCode.cs:14: error: NULL_DEREFERENCE (biabduction/Rearrange.ml:1622:55-62:)
+  [B5] pointer `%0->Cilsil.Test.Assets.TestClass.InstanceObjectField` could be null and is dereferenced at line 14, column 1.
+  12.   Tc = new TestClass();
+  13.   Tc.InitializeInstanceObjectField(true);
+  14. > _ = Tc.InstanceObjectField.GetHashCode();
+```

@@ -163,7 +163,7 @@ public void TestMethod()
 ``` 
 Infer finally interprocedurally detects that that ``Tc.InstanceObjectField`` is null, a dereference of which constitutes an error:
 
-```
+```html
 Assets/TestCode.cs:14: error: NULL_DEREFERENCE (biabduction/Rearrange.ml:1622:55-62:)
   [B5] pointer `%0->Cilsil.Test.Assets.TestClass.InstanceObjectField` could be null and is dereferenced at line 14, column 1.
   12.   Tc = new TestClass();

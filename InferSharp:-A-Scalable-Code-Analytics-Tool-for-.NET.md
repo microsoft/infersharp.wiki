@@ -162,7 +162,7 @@ public void TestMethod()
     _ = Tc.InstanceObjectField.GetHashCode();
 }
 ``` 
-Infer interprocedurally detects that Tc's field will be null, a dereference of which constitutes an error.
+Infer finally interprocedurally detects that that ``Tc.InstanceObjectField`` is null, a dereference of which constitutes an error:
 
 ```
 Assets/TestCode.cs:14: error: NULL_DEREFERENCE (biabduction/Rearrange.ml:1622:55-62:)

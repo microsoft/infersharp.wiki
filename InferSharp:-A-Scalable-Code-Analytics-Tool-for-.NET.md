@@ -71,3 +71,8 @@ The translation of the bytecode into the CFG operates as follows:
 * brtrue.s IL\_000c pops the item at the top of the program stack (which is the value of initializeToNull in this particular case), and if it evaluates to true, control transfers to instruction IL\_000c. This translates to the SIL Prune instruction, which branches on the value of n\$1. If it is true, then the ldnull instruction causes null to be pushed onto the program stack; if it is false, then an instantiated TestClass object is pushed onto the program stack.
 * stfld translates to the pop of the field owner (in this case, n\$0) as well as the value to be stored (in this case, either null or an instantiated object) off of the program stack. In the SIL, this becomes a Store SIL instruction of null or the instantiated object into n\$0.InstanceObjectField.
 * ret refers to removing the value off the top of the stack (in this case, there is none -- the method has a void return type) and returning it. 
+
+The CFG is then analyzed via Infer to produce a bug report. For example, in the following piece of code:
+
+[[/images/testcode.jpg]]
+

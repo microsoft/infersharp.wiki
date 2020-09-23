@@ -57,8 +57,24 @@ public void InitializeInstanceObjectField(bool initializeToNull)
 
 Its corresponding bytecode is:
 
-[[/images/cil_bytecode.PNG]]
+```
+  .method public hidebysig instance void 
+          InitializeInstanceObjectField(bool initializeToNull) cil managed
+  {
+    // Code size       18 (0x12)
+    .maxstack  8
+    IL_0000:  ldarg.0
+    IL_0001:  ldarg.1
+    IL_0002:  brtrue.s   IL_000b
 
+    IL_0004:  newobj     instance void Cilsil.Test.Assets.TestClass::.ctor()
+    IL_0009:  br.s       IL_000c
+
+    IL_000b:  ldnull
+    IL_000c:  stfld      class Cilsil.Test.Assets.TestClass Cilsil.Test.Assets.TestClass::InstanceObjectField
+    IL_0011:  ret
+  } // end of method TestClass::InitializeInstanceObjectField
+```
 A portion of the type environment JSON produced by the pipeline is illustrated here: 
 
 [[/images/tenv_example.PNG]]

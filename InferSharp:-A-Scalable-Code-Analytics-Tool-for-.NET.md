@@ -77,8 +77,67 @@ Its corresponding bytecode is:
 ```
 A portion of the type environment JSON produced by the pipeline is illustrated here: 
 
-[[/images/tenv_example.PNG]]
-
+```
+        "type_name": {
+            "csu_kind": "Class",
+            "name": "Cilsil.Test.Assets.TestClass",
+            "type_name_kind": "CsuTypeName"
+        },
+        "type_struct": {
+            "instance_fields": [
+                {
+                    "field_name": "Cilsil.Test.Assets.TestClass.InstanceObjectField",
+                    "type": {
+                        "kind": "Pk_pointer",
+                        "type": {
+                            "struct_name": "Cilsil.Test.Assets.TestClass",
+                            "type_kind": "Tstruct"
+                        },
+                        "type_kind": "Tptr"
+                    },
+                    "annotation": {
+                        "annotations": []
+                    }
+                },
+                {
+                    "field_name": "Cilsil.Test.Assets.TestClass.InstanceArrayField",
+                    "type": {
+                        "kind": "Pk_pointer",
+                        "type": {
+                            "content_type": {
+                                "kind": "Pk_pointer",
+                                "type": {
+                                    "struct_name": "Cilsil.Test.Assets.TestClass",
+                                    "type_kind": "Tstruct"
+                                },
+                                "type_kind": "Tptr"
+                            },
+                            "type_kind": "Tarray"
+                        },
+                        "type_kind": "Tptr"
+                    },
+                    "annotation": {
+                        "annotations": []
+                    }
+                }
+            ],
+            "static_fields": [
+                {
+                    "field_name": "Cilsil.Test.Assets.TestClass.StaticObjectField",
+                    "type": {
+                        "kind": "Pk_pointer",
+                        "type": {
+                            "struct_name": "Cilsil.Test.Assets.TestClass",
+                            "type_kind": "Tstruct"
+                        },
+                        "type_kind": "Tptr"
+                    },
+                    "annotation": {
+                        "annotations": []
+                    }
+                },
+...
+```
 As discussed previously, the type environment includes information about TestClass, such as its fields; Tptr is used to refer to a pointer to a type, while Tstruct is used to refer to a structured value type.
 
 The translation of the bytecode into the CFG operates as follows:

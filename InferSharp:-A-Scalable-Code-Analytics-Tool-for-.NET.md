@@ -50,7 +50,10 @@ The second component is the control flow graph. For each procedure within the so
 
 In this section we present an example of how the translation pipeline operates. In this example, we consider the source code depicted below:
 
-[[/images/source_code.PNG]]
+```
+        public void InitializeInstanceObjectField(bool initializeToNull) 
+            => InstanceObjectField = initializeToNull ? null : new TestClass();
+```
 
 Its corresponding bytecode is:
 

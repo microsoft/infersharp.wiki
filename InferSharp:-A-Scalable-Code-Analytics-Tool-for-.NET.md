@@ -74,5 +74,12 @@ The translation of the bytecode into the CFG operates as follows:
 
 The CFG is then analyzed via Infer to produce a bug report. For example, in the following piece of code:
 
-[[/images/testcode.jpg]]
-
+```
+public void TestMethod()
+{
+    TestClass Tc;
+    Tc = new TestClass();
+    Tc.InitializeInstanceObjectField(true);
+    _ = Tc.InstanceObjectField.GetHashCode();
+}
+``` 

@@ -77,7 +77,7 @@ Its corresponding bytecode is:
 ```
 A portion of the type environment JSON produced by the pipeline is illustrated here: 
 
-```
+```json
 {
     "type_name": {
         "csu_kind": "Class",

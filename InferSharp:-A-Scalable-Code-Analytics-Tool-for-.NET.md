@@ -22,7 +22,7 @@ In the C-language translation pipeline, the abstract syntax tree (AST) is export
 
 * Atdgen and other functionally similar libraries lack support for .NET, which prevents us from leveraging any of the prior approaches used in the Java/C-language pipelines to surmount the OCaml language barrier.  
 
-For these reasons, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. The primary components of this representation are the type environment and the control-flow graph, which are further explained below. 
+For these reasons, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. The primary components of this representation are the type environment and the control-flow graph, which are further explained below.  For an example illustrating these components, please see [Example Translation] (https://github.com/microsoft/infersharp/wiki/InferSharp:-A-Scalable-Code-Analytics-Tool-for-.NET#example-translation). 
 
 ### Type environment
 

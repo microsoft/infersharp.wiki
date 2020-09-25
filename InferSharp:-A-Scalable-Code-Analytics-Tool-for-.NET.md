@@ -160,6 +160,26 @@ The translation of the bytecode into the CFG operates as follows:
 * stfld translates to the pop of the field owner (in this case, n\$0) as well as the value to be stored (in this case, either null or an instantiated object) off of the program stack. In the SIL, this becomes a Store SIL instruction of null or the instantiated object into n\$0.InstanceObjectField.
 * ret refers to removing the value off the top of the stack (in this case, there is none -- the method has a void return type) and returning it. 
 
+The CFG appears as follows:
+
+```
+node16583 preds: 16580 succs: 16584 16585 exn: 16582 MethodBody
+n$0=*&this:Cilsil.Test.Assets.TestClass* [Line 41];
+n$1=*&initializeToNull:bool [Line 41];
+
+node16584 preds: 16583 succs: 16581 exn: 16582 MethodBody
+PRUNE (n$1, True) [Line 41];
+*n$0.Cilsil.Test.Assets.TestClass.InstanceObjectField:Cilsil.Test.Assets.TestClass:Cilsil.Test.Assets.TestClass=null [Line 41];
+
+node16585 preds: 16583 succs: 16586 exn: 16582 MethodBody
+PRUNE (!(n$1):, False) [Line 41];
+
+node16586 preds: 16585 succs: 16581 exn: 16582 Call
+n$2:Cilsil.Test.Assets.TestClass*=_fun static BuiltIn.__new() (sizeof(Cilsil.Test.Assets.TestClass, exact):Cilsil.Test.Assets.TestClass*) [Line 41];
+n$3:void=_fun System.Void Cilsil.Test.Assets.TestClass..ctor() (n$2:Cilsil.Test.Assets.TestClass*) [Line 41];
+*n$0.Cilsil.Test.Assets.TestClass.InstanceObjectField:Cilsil.Test.Assets.TestClass:Cilsil.Test.Assets.TestClass=n$2 [Line 41];
+```
+
 The CFG is then analyzed via Infer to produce a bug report. For example, in the following piece of code referencing the method above:
 
 ```csharp

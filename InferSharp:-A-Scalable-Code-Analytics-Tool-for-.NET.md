@@ -12,7 +12,17 @@ Much of the work in the realm of automated bug detection for C# today is largely
 
 ## Language-agnostic representation of SIL
 
-The core problem of enabling Infer to analyze .NET source code is that of translating it to the SIL, the language which Infer analyzes. In the C-language translation pipeline, the abstract syntax tree (AST) is exported to a JSON format, from which type definitions are extracted via the [atdgen library](https://atd.readthedocs.io/en/latest/) and translated to OCaml. In the Java pipeline, an OCaml library known as Javalib is used to extract Java bytecode type definitions and then translated within OCaml. The drawback of this approach is that this methodology introduces language-specific library dependencies which can potentially be complex to surmount; due to the fact that OCaml is a relatively non-mainstream language, it is unlikely to find cross-language parsing libraries even for popular languages such as C# (or any other .NET language), Python or JavaScript. Moreover, atdgen and other functionally-similar libraries lack support for .NET, which prevents us from leveraging any of the prior approaches used in the Java/C-language pipelines for surmounting the OCaml language barrier. Instead, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. This representation is comprised of a type environment and a control-flow graph, which are further explained below.
+The core problem of enabling Infer to analyze .NET source code is that of translating it to the SIL, the language which Infer analyzes. To do this, source language constructs need to be represented in OCaml. InferSharp simplifies this task by introducing an intermediate language-agnostic layer, which relaxes language-dependent challenges present in other translation approaches. 
+
+In the C-language translation pipeline, the abstract syntax tree (AST) is exported to a JSON format, from which type definitions are extracted via the atdgen library and translated in OCaml. In the Java pipeline, an OCaml library known as Javalib is used to extract Java bytecode type definitions. These type definitions are then translated in OCaml. This approach presents the following key drawbacks: 
+
+* It introduces language-specific library dependencies which can potentially be complex to surmount. 
+
+* OCaml is a relatively non-mainstream language, making it difficult to find cross-language parsing libraries even for popular languages such as C# (or any other .NET language), Python or JavaScript 
+
+* Atdgen and other functionally similar libraries lack support for .NET, which prevents us from leveraging any of the prior approaches used in the Java/C-language pipelines to surmount the OCaml language barrier.  
+
+For these reasons, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. The primary components of this representation are the type environment and the control-flow graph, which are further explained below. 
 
 ## Type environment
 

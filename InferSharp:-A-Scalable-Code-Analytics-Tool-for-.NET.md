@@ -24,7 +24,7 @@ In the C-language translation pipeline, the abstract syntax tree (AST) is export
 
 For these reasons, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. The primary components of this representation are the type environment and the control-flow graph, which are further explained below. 
 
-## Type environment
+### Type environment
 
 The type environment contains information about all non-primitive data types across the source code, as well as interfaces and abstract classes. This information includes:
 
@@ -33,7 +33,7 @@ The type environment contains information about all non-primitive data types acr
 * Methods: Executable functions or procedures.
 * Superclasses: Classes from which the type derives.
 
-## Control Flow Graph
+### Control Flow Graph
 
 The control flow graph is formed from three conceptual components:
 * Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.

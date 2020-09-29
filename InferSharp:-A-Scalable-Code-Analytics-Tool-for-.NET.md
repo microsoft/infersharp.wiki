@@ -28,6 +28,8 @@ For these reasons, we introduce a language-agnostic JSON serialization of the SI
 
 The advantages of working from a low-level representation of the source code are twofold: first, the CIL underlies all .NET languages (such as Visual Basic and F# in addition to the most common C#), and therefore InferSharp supports all .NET languages this way, and second, the CIL is stripped of any syntactic sugar, which reduces the language content needed to translate and thereby simplifies the translation. 
 
+The primary components of this representation are the type environment and the control-flow graph (CFG). For an example illustrating these components, please see [Example Translation](https://github.com/microsoft/infersharp/wiki/InferSharp:-A-Scalable-Code-Analytics-Tool-for-.NET#example-translation). 
+
 We now discuss the implementation of the pipeline in greater detail. .NET binaries are first decompiled into the CIL using the [Mono.Cecil](https://www.mono-project.com/docs/tools+libraries/libraries/Mono.Cecil/) library, from which we then retrieve the available type definition and method instructions. Type definition information includes:
 
 * The full name of the type.
@@ -36,21 +38,14 @@ We now discuss the implementation of the pipeline in greater detail. .NET binari
 * The instance fields of the type. 
 * The static fields of the type. 
 
-This information is retrieved for all types which appear in the software project, as well as for all the classes from which those types inherit. Each type is stored as an entry in a JSON file, which we call the _type environment_ and one of the two key components of the translation pipeline.
+This information is retrieved for all types which appear in the software project, as well as for all the classes from which those types inherit. Each type is stored as an entry in a JSON file, which we call the _type environment_.
 
-The second component is the _control flow graph_ (CFG). For each procedure within the software project, the pipeline produces a procedure description, which is comprised of method information (full name, parameters, return type, and local variables) as a well as a list of the nodes (which contain successor/predecessor edge information) composing the procedure. These nodes are produced by the translation pipeline. It iterates over each instruction and parses it into its corresponding SIL instruction(s). These translated instructions are added to a CFG node, which in turn is added to the CFG node list. The resulting procedure description comprised of a list of node IDs as well as procedure metadata is then stored as an entry in the CFG JSON. 
+The second component is the _control flow graph_. For each procedure within the software project, the pipeline produces a procedure description, which is comprised of method information (full name, parameters, return type, and local variables) as a well as a list of the nodes (which contain successor/predecessor edge information) composing the procedure. These nodes are produced by the translation pipeline. It iterates over each instruction and parses it into its corresponding SIL instruction(s). These translated instructions are added to a CFG node, which in turn is added to the CFG node list. The resulting procedure description comprised of a list of node IDs as well as procedure metadata is then stored as an entry in the CFG JSON. 
 
 In other words, the control flow graph is formed from three conceptual components:
 * Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.
 * Nodes/Edges: The nodes of a procedure contain the SIL instructions which comprise it; the edges connecting these nodes denote execution flow of the program.
 * Priority Set: The order in which the procedures should be analyzed. If left empty, the analysis backend will decide on the order.
-
-
-The primary components of this representation are the type environment and the control-flow graph, which are further explained in [Pipeline Implementation For .NET](https://github.com/microsoft/infersharp/wiki/InferSharp:-A-Scalable-Code-Analytics-Tool-for-.NET#pipeline-implementation-for-.net).  For an example illustrating these components, please see [Example Translation](https://github.com/microsoft/infersharp/wiki/InferSharp:-A-Scalable-Code-Analytics-Tool-for-.NET#example-translation). 
-
-### Control Flow Graph
-
-
 
 ## Example Translation
 

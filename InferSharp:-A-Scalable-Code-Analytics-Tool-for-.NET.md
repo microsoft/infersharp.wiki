@@ -22,23 +22,7 @@ In the C-language translation pipeline, the abstract syntax tree (AST) is export
 
 * Atdgen and other functionally similar libraries lack support for .NET, which prevents us from leveraging any of the prior approaches used in the Java/C-language pipelines to surmount the OCaml language barrier.  
 
-For these reasons, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. The primary components of this representation are the type environment and the control-flow graph, which are further explained below.  For an example illustrating these components, please see [Example Translation](https://github.com/microsoft/infersharp/wiki/InferSharp:-A-Scalable-Code-Analytics-Tool-for-.NET#example-translation). 
-
-### Type environment
-
-The type environment contains information about all non-primitive data types across the source code, as well as interfaces and abstract classes. This information includes:
-
-* Instance Fields: Field variables belonging to a type instance.
-* Static Fields: Field variables belonging to the type.
-* Methods: Executable functions or procedures.
-* Superclasses: Classes from which the type derives.
-
-### Control Flow Graph
-
-The control flow graph is formed from three conceptual components:
-* Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.
-* Nodes/Edges: The nodes of a procedure contain the SIL instructions which comprise it; the edges connecting these nodes denote execution flow of the program.
-* Priority Set: The order in which the procedures should be analyzed. If left empty, the analysis backend will decide on the order.
+For these reasons, we introduce a language-agnostic JSON serialization of the SIL, coupled with a deserialization package which extracts the SIL data structures in OCaml. The output is then directly consumed by Infer's backend analysis. 
 
 ## Pipeline Implementation for .NET
 
@@ -52,9 +36,21 @@ We now discuss the implementation of the pipeline in greater detail. .NET binari
 * The instance fields of the type. 
 * The static fields of the type. 
 
-This information is retrieved for all types which appear in the software project, as well as for all the classes from which those types inherit. Each type is stored as an entry in a JSON file, which we call the type environment and one of the two key components of the translation pipeline.
+This information is retrieved for all types which appear in the software project, as well as for all the classes from which those types inherit. Each type is stored as an entry in a JSON file, which we call the _type environment_ and one of the two key components of the translation pipeline.
 
-The second component is the control flow graph. For each procedure within the software project, the pipeline produces a procedure description, which is comprised of method information (full name, parameters, return type, and local variables) as a well as a list of the nodes (which contain successor/predecessor edge information) composing the procedure. These nodes are produced by the translation pipeline. It iterates over each instruction and parses it into its corresponding SIL instruction(s). These translated instructions are added to a Control-Flow-Grpah (CFG) node, which in turn is added to the CFG node list. The resulting procedure description comprised of a list of node IDs as well as procedure metadata is then stored as an entry in the CFG JSON. 
+The second component is the _control flow graph_ (CFG). For each procedure within the software project, the pipeline produces a procedure description, which is comprised of method information (full name, parameters, return type, and local variables) as a well as a list of the nodes (which contain successor/predecessor edge information) composing the procedure. These nodes are produced by the translation pipeline. It iterates over each instruction and parses it into its corresponding SIL instruction(s). These translated instructions are added to a CFG node, which in turn is added to the CFG node list. The resulting procedure description comprised of a list of node IDs as well as procedure metadata is then stored as an entry in the CFG JSON. 
+
+In other words, the control flow graph is formed from three conceptual components:
+* Procedures: A list of all procedures that are available in the source code to be analyzed. Each procedure also includes the metadata associated with the method, such as name, parameters, return type, and local variables.
+* Nodes/Edges: The nodes of a procedure contain the SIL instructions which comprise it; the edges connecting these nodes denote execution flow of the program.
+* Priority Set: The order in which the procedures should be analyzed. If left empty, the analysis backend will decide on the order.
+
+
+The primary components of this representation are the type environment and the control-flow graph, which are further explained in [Pipeline Implementation For .NET](https://github.com/microsoft/infersharp/wiki/InferSharp:-A-Scalable-Code-Analytics-Tool-for-.NET#pipeline-implementation-for-.net).  For an example illustrating these components, please see [Example Translation](https://github.com/microsoft/infersharp/wiki/InferSharp:-A-Scalable-Code-Analytics-Tool-for-.NET#example-translation). 
+
+### Control Flow Graph
+
+
 
 ## Example Translation
 

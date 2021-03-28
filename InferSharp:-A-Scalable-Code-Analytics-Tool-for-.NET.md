@@ -20,7 +20,7 @@ In the C-language translation pipeline, the abstract syntax tree (AST) is export
 
 * It introduces language-specific library dependencies which can potentially be complex to surmount. 
 
-* OCaml is a relatively non-mainstream language, making it difficult to find cross-language parsing libraries even for popular languages such as C# (or any other .NET language), Python or JavaScript 
+* OCaml is a relatively non-mainstream language, making it difficult to find cross-language parsing libraries even for popular languages such as C# (or any other .NET language), Python or JavaScript.
 
 * Atdgen and other functionally similar libraries lack support for .NET, which prevents us from leveraging any of the prior approaches used in the Java/C-language pipelines to surmount the OCaml language barrier.  
 

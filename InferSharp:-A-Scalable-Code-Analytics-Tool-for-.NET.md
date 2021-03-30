@@ -141,8 +141,6 @@ A portion of the type environment JSON produced by the pipeline is illustrated b
                 }
             },
 ```
-As discussed previously, the type environment includes information about TestClass, such as its fields; Tptr is used to refer to a pointer to a type, while Tstruct is used to refer to a structured value type.
-
 The translation of the bytecode into the CFG operates as follows:
 
 * The CFG always contains a start node which acts as the source node, and an exit node which acts as the sink node.
@@ -152,7 +150,7 @@ The translation of the bytecode into the CFG operates as follows:
 * _stfld_ translates to the pop of the field owner (in this case, n\$0) as well as the value to be stored (in this case, either null or an instantiated object) off of the program stack. In the SIL, this becomes a Store SIL instruction of null or the instantiated object into n\$0.InstanceObjectField.
 * _ret_ refers to removing the value off the top of the stack (in this case, there is none -- the method has a void return type) and returning it. 
 
-The CFG appears as follows:
+The CFG is below. Within any given CFG, a node is associated with an integer identifier, a list of predecessor node identifiers ("preds"), a list of successor node identifiers ("succs"), and a list of exception node identifiers ("exn"). Additionally, every method has a source "Start" node type and a sink "Exit" node type. The nodes which contain the instructions associated with the body of the method body are identified with the MethodBody type.
 
 ```
 node16583 preds: 16580 succs: 16584 16585 exn: 16582 MethodBody

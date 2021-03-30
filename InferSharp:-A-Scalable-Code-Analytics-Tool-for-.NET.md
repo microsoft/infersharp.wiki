@@ -156,7 +156,7 @@ n$0 denotes the value of the TestClass pointer "this" and n$1 denotes the value 
 
 The PRUNE nodes indicate control flow depending on the truth value of n$1. 
 
-The instructions of node16586 are associated with object allocation; first, memory of size TestClass is allocated and identified with n$2. Then, the constructor for TestClass is invoked on the allocated memory. Finally, this newly-allocated object's pointer is assigned as the value of n$0's InstanceObjectField.
+The instructions of node16586 are associated with object allocation; first, memory of size TestClass is allocated and identified by n$2. Then, the constructor for TestClass is invoked on the allocated memory. Finally, this newly-allocated object's pointer is assigned as the value of n$0's InstanceObjectField.
 
 ```
 node16583 preds: 16580 succs: 16584 16585 exn: 16582 MethodBody

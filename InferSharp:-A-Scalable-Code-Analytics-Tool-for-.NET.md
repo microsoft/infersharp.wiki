@@ -78,7 +78,7 @@ Its corresponding bytecode is:
     IL_0011:  ret
   } // end of method TestClass::InitializeInstanceObjectField
 ```
-A portion of the type environment JSON produced by the pipeline is illustrated here: 
+A portion of the type environment JSON produced by the pipeline is illustrated below. It describes the class TestClass, which includes a description of its instance and static fields. In this case, the fields are also objects; this is indicated by the fact that they are identified as pointer types ("Tptr") to structured data types ("Tstruct").
 
 ```json
 {

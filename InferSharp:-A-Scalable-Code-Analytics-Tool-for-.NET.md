@@ -150,7 +150,13 @@ The translation of the bytecode into the CFG operates as follows:
 * _stfld_ translates to the pop of the field owner (in this case, n\$0) as well as the value to be stored (in this case, either null or an instantiated object) off of the program stack. In the SIL, this becomes a Store SIL instruction of null or the instantiated object into n\$0.InstanceObjectField.
 * _ret_ refers to removing the value off the top of the stack (in this case, there is none -- the method has a void return type) and returning it. 
 
-The CFG we produce is depicted below. Within any given CFG, a node is associated with an integer identifier, a list of predecessor node identifiers ("preds"), a list of successor node identifiers ("succs"), and a list of exception node identifiers ("exn"). n$0 denotes the value of the TestClass pointer "this" and n$1 denotes the value of the boolean variable initializeToNull. Similar to C's syntax, the expression *n$0.Cilsil.Test.Assets.TestClass.InstanceObjectField indicates that null is being stored at the InstanceObjectField of n$0. The PRUNE nodes indicate control flow depending on the truth value of n$1. The instructions of node16586 are associated with object allocation; first, memory of size TestClass is allocated and identified with n$2. Then, the constructor for TestClass is invoked on the allocated memory. Finally, this newly-allocated object's pointer is assigned as the value of n$0's InstanceObjectField.
+The CFG we produce is depicted below. Within any given CFG, a node is associated with an integer identifier, a list of predecessor node identifiers ("preds"), a list of successor node identifiers ("succs"), and a list of exception node identifiers ("exn"). 
+
+n$0 denotes the value of the TestClass pointer "this" and n$1 denotes the value of the boolean variable initializeToNull. Similar to C's syntax, the expression *n$0.Cilsil.Test.Assets.TestClass.InstanceObjectField indicates that null is being stored at the InstanceObjectField of n$0. 
+
+The PRUNE nodes indicate control flow depending on the truth value of n$1. 
+
+The instructions of node16586 are associated with object allocation; first, memory of size TestClass is allocated and identified with n$2. Then, the constructor for TestClass is invoked on the allocated memory. Finally, this newly-allocated object's pointer is assigned as the value of n$0's InstanceObjectField.
 
 ```
 node16583 preds: 16580 succs: 16584 16585 exn: 16582 MethodBody

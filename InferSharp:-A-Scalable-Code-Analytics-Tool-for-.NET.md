@@ -143,14 +143,14 @@ A portion of the type environment JSON produced by the pipeline is illustrated b
 ```
 The translation of the bytecode into the CFG operates as follows:
 
-* The CFG always contains a start node which acts as the source node, and an exit node which acts as the sink node.
+* The CFG always contains a start node which acts as the source node, and an exit node which acts as the sink node. The nodes which contain the instructions associated with the body of the method body are identified with the MethodBody type.
 * _ldarg.0_ refers to pushing the first argument (in this case, 'this', as InitializeInstanceObjectField is an instance method) onto the program stack, and is translated to the translated SIL Load instruction n$0=this:Cilsil.Test.Assets.TestClass, which indicates the VarExpression n$0 refers to the value of "this", which is of type Cilsil.Test.Assets.TestClass*. 
 * _ldarg.1_ refers to pushing the second argument, the boolean initializeToNull, onto the program stack, and is translated to the SIL Load instruction n\$1=*initializeToNull:bool, which indicates that the VarExpression n\$1 refers to the value of initializeToNull, which is of type bool.
 * _brtrue.s IL\_000c_ pops the item at the top of the program stack (which is the value of initializeToNull in this particular case), and if it evaluates to true, control transfers to instruction IL\_000c. This translates to the SIL Prune instruction, which branches on the value of n\$1. If it is true, then the _ldnull_ instruction causes null to be pushed onto the program stack; if it is false, then an instantiated TestClass object is pushed onto the program stack (via the _newobj_ instruction) and control is passed to instruction IL_000c (_br.s_ IL_000c).
 * _stfld_ translates to the pop of the field owner (in this case, n\$0) as well as the value to be stored (in this case, either null or an instantiated object) off of the program stack. In the SIL, this becomes a Store SIL instruction of null or the instantiated object into n\$0.InstanceObjectField.
 * _ret_ refers to removing the value off the top of the stack (in this case, there is none -- the method has a void return type) and returning it. 
 
-The CFG is below. Within any given CFG, a node is associated with an integer identifier, a list of predecessor node identifiers ("preds"), a list of successor node identifiers ("succs"), and a list of exception node identifiers ("exn"). Additionally, every method has a source "Start" node type and a sink "Exit" node type. The nodes which contain the instructions associated with the body of the method body are identified with the MethodBody type.
+The CFG is depicted below. Within any given CFG, a node is associated with an integer identifier, a list of predecessor node identifiers ("preds"), a list of successor node identifiers ("succs"), and a list of exception node identifiers ("exn").
 
 ```
 node16583 preds: 16580 succs: 16584 16585 exn: 16582 MethodBody
